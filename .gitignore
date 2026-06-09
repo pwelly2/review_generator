@@ -1,0 +1,15 @@
+# virtual environment
+venv/
+.venv/
+env/
+
+# python cache
+__pycache__/
+*.pyc
+
+# OS noise
+.DS_Store
+
+# large derived tensors (regenerate with: python data_prep.py)
+artifacts/train_data.pt
+artifacts/val_data.pt
