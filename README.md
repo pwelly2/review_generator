@@ -143,14 +143,24 @@ Reproducibility: fixed seed (`torch.manual_seed(1337)`). Runs are approximately 
 
 ## Running it
 
-Requires PyTorch with MPS support (Apple Silicon). The script loads pre-tokenized artifacts and trains:
+Requires PyTorch with MPS support (Apple Silicon).
+
+The large tokenized tensors (`train_data.pt`, `val_data.pt`) are not committed to the repo. Generate them from `input.txt` first:
+
+```bash
+python data_prep.py
+```
+
+This writes the tokenized tensors into `artifacts/`:
 
 ```
 artifacts/
-  train_data.pt    # training token tensor
-  val_data.pt      # validation token tensor
-  vocab.pt         # stoi / itos character maps
+  train_data.pt    # training token tensor   (generated)
+  val_data.pt      # validation token tensor (generated)
+  vocab.pt         # stoi / itos character maps (included in repo)
 ```
+
+Then train:
 
 ```bash
 python model.py
